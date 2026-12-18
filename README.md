@@ -1,3 +1,5 @@
 # kasparek-net.github.io
 
-Redirects for renamed project sites. `/babisovo/` now lives at [kasparek-net.github.io/babis-v-rohliku](https://kasparek-net.github.io/babis-v-rohliku/).
+Rozcestník projektů na [kasparek-net.github.io](https://kasparek-net.github.io/). `index.html` se generuje z `page.html` skriptem `build.py`, projekty jsou v něm v seznamu `S`.
+
+`/babisovo/` přesměrovává na [Babiš v Rohlíku](https://kasparek-net.github.io/babis-v-rohliku/).

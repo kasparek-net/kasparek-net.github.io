@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakub Kašpárek: projekty na GitHubu</title>
+<meta name="description" content="Doplňky do prohlížeče, pluginy pro WooCommerce, chytrá domácnost a další drobné nástroje. Zdarma a s otevřeným kódem.">
+<link rel="canonical" href="https://kasparek-net.github.io/">
+<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Jost;font-weight:400 800;font-display:swap;src:url(jost.woff2) format("woff2")}
+:root{color-scheme:light dark;--paper:#f4f5f8;--ink:#191b26;--soft:#555a6e;--red:#d62839;--yellow:#f4b400;--link:#2846c8;--line:#d9dce5}
+@media (prefers-color-scheme:dark){:root{--paper:#12131a;--ink:#eceef4;--soft:#a3a8bb;--red:#ff5a5f;--yellow:#ffc933;--link:#9aabff;--line:#2a2d3b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 Jost,"Avenir Next",system-ui,sans-serif}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+h1,h2,h3,p,ul{margin:0}
+.band{height:36px;background:linear-gradient(135deg,var(--red) 25%,transparent 0) -18px 0/36px 36px,linear-gradient(225deg,var(--red) 25%,transparent 0) -18px 0/36px 36px,linear-gradient(315deg,var(--red) 25%,transparent 0) 0 0/36px 36px,linear-gradient(45deg,var(--red) 25%,transparent 0) 0 0/36px 36px,var(--yellow)}
+main,footer{max-width:1080px;margin:0 auto;padding:0 32px}
+header{padding:88px 0 72px}
+h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.92;font-weight:800;letter-spacing:-.035em}
+.intro{margin-top:28px;max-width:30em;font-size:clamp(1.25rem,2.3vw,1.5rem);line-height:1.4;color:var(--soft);text-wrap:pretty}
+.intro a{color:var(--ink)}
+section{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px 64px;padding:56px 0;border-top:2px solid var(--ink)}
+.head{align-self:start;position:sticky;top:24px}
+h2{font-size:1.75rem;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+.head p{margin-top:12px;color:var(--soft);font-size:1rem;line-height:1.5}
+.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+h3{font-size:1.25rem;line-height:1.25;font-weight:700}
+h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/100% 0 no-repeat;transition:background-size .15s}
+h3 a:hover{background-size:100% 40%}
+.list p{margin-top:6px;color:var(--soft);text-wrap:pretty}
+.list .more{margin-top:8px}
+.web{font-weight:600}
+footer{padding-top:40px;padding-bottom:72px;color:var(--soft)}
+footer p{border-top:2px solid var(--line);padding-top:28px}
+@media (max-width:860px){section{grid-template-columns:1fr}.head{position:static}}
+@media (max-width:600px){main,footer{padding:0 20px}header{padding:56px 0 48px}.list{grid-template-columns:1fr;gap:28px}section{padding:40px 0}footer{padding-bottom:56px}}
+@media (prefers-reduced-motion:reduce){h3 a{transition:none}}
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+<main>
+<header>
+<h1>Jakub<br>Kašpárek</h1>
+<p class="intro">Dělám weby a&nbsp;drobné nástroje, které si nejdřív napíšu pro sebe. Tady jsou ty, které jsou zdarma a&nbsp;s&nbsp;otevřeným kódem. Víc o&nbsp;mně na <a href="https://kasparek.net/">kasparek.net</a>.</p>
+</header>
+<!--SECTIONS-->
+</main>
+<footer><p>Kód všech projektů je na <a href="https://github.com/kasparek-net">GitHubu</a>. Písmo Jost je pod licencí <a href="jost-OFL.txt">SIL Open Font License</a>.</p></footer>
+</body>
+</html>
