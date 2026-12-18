@@ -1,85 +1,113 @@
 <!doctype html>
-<html lang="cs">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jakub Kašpárek: projekty na GitHubu</title>
-<meta name="description" content="Doplňky do prohlížeče, pluginy pro WooCommerce, chytrá domácnost a další drobné nástroje. Zdarma a s otevřeným kódem.">
+<title>Jakub Kašpárek: open-source projects</title>
+<meta name="description" content="Browser add-ons, WooCommerce plugins, smart home integrations and other small tools. Free and open source.">
 <link rel="canonical" href="https://kasparek-net.github.io/">
-<link rel="preload" href="jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Jost;font-weight:400 800;font-display:swap;src:url(jost.woff2) format("woff2")}
-:root{color-scheme:light dark;--paper:#f4f5f8;--ink:#191b26;--soft:#555a6e;--red:#d62839;--yellow:#f4b400;--link:#2846c8;--line:#d9dce5}
-@media (prefers-color-scheme:dark){:root{--paper:#12131a;--ink:#eceef4;--soft:#a3a8bb;--red:#ff5a5f;--yellow:#ffc933;--link:#9aabff;--line:#2a2d3b}}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(space-grotesk-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(space-grotesk-600-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--bg:#fff;--bg-soft:#f3f3f1;--fg:#16181d;--fg-soft:#6a6f7a;--line:#e3e3df;--accent:#16181d;--on-accent:#fff;--green:#24a35a;--status:#1f9d55}
+@media (prefers-color-scheme:dark){:root{--bg:#1b2028;--bg-soft:#232931;--fg:#f2f3f5;--fg-soft:#9aa0ac;--line:#333b46;--accent:#f2f3f5;--on-accent:#1b2028;--green:#3ecf72;--status:#3fb950}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.55 Jost,"Avenir Next",system-ui,sans-serif}
-a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
 h1,h2,h3,p,ul{margin:0}
-.band{height:36px;background:linear-gradient(135deg,var(--red) 25%,transparent 0) -18px 0/36px 36px,linear-gradient(225deg,var(--red) 25%,transparent 0) -18px 0/36px 36px,linear-gradient(315deg,var(--red) 25%,transparent 0) 0 0/36px 36px,linear-gradient(45deg,var(--red) 25%,transparent 0) 0 0/36px 36px,var(--yellow)}
-main,footer{max-width:1080px;margin:0 auto;padding:0 32px}
-header{padding:88px 0 72px}
-h1{font-size:clamp(3rem,9vw,6.5rem);line-height:.92;font-weight:800;letter-spacing:-.035em}
-.intro{margin-top:28px;max-width:30em;font-size:clamp(1.25rem,2.3vw,1.5rem);line-height:1.4;color:var(--soft);text-wrap:pretty}
-.intro a{color:var(--ink)}
-section{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px 64px;padding:56px 0;border-top:2px solid var(--ink)}
-.head{align-self:start;position:sticky;top:24px}
-h2{font-size:1.75rem;line-height:1.1;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
-.head p{margin-top:12px;color:var(--soft);font-size:1rem;line-height:1.5}
-.list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
-h3{font-size:1.25rem;line-height:1.25;font-weight:700}
-h3 a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--yellow),var(--yellow)) 0 100%/100% 0 no-repeat;transition:background-size .15s}
-h3 a:hover{background-size:100% 40%}
-.list p{margin-top:6px;color:var(--soft);text-wrap:pretty}
-.list .more{margin-top:8px}
-.web{font-weight:600}
-footer{padding-top:40px;padding-bottom:72px;color:var(--soft)}
-footer p{border-top:2px solid var(--line);padding-top:28px}
-@media (max-width:860px){section{grid-template-columns:1fr}.head{position:static}}
-@media (max-width:600px){main,footer{padding:0 20px}header{padding:56px 0 48px}.list{grid-template-columns:1fr;gap:28px}section{padding:40px 0}footer{padding-bottom:56px}}
-@media (prefers-reduced-motion:reduce){h3 a{transition:none}}
+h1,h2,h3{font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;font-weight:600}
+.wrap{max-width:1072px;margin:0 auto;padding:0 32px}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:block;width:44px;height:44px;background:var(--green);-webkit-mask:url(icon.png) center/contain no-repeat;mask:url(icon.png) center/contain no-repeat}
+.nav{display:flex;align-items:center;gap:28px;font-size:14.4px;font-weight:500}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);padding:11px 22px;border-radius:9999px;font-size:14.4px;font-weight:500;text-decoration:none}
+.nav .btn:hover{text-decoration:none;opacity:.88}
+.hero{padding:104px 0 96px}
+.status{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-soft)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--status);box-shadow:0 0 0 4px color-mix(in srgb,var(--status) 22%,transparent)}
+h1{margin-top:20px;font-size:clamp(2.5rem,6vw,3.75rem);line-height:1.08;letter-spacing:-.03em;max-width:13em}
+h1 span{color:var(--fg-soft)}
+.hero p.sub{margin-top:24px;max-width:34em;font-size:18px;line-height:1.625;color:var(--fg-soft)}
+.facts{display:flex;align-items:center;gap:40px;margin-top:36px}
+.facts div{display:grid;gap:2px}
+.facts b{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.facts span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-soft)}
+section{border-top:1px solid var(--line);padding:56px 0 88px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+h2{font-size:clamp(1.75rem,3.4vw,2.25rem);line-height:1.08;letter-spacing:-.03em}
+.count{font-size:14px;color:var(--fg-soft);white-space:nowrap}
+.lead{margin-top:12px;max-width:40em;color:var(--fg-soft)}
+.grid{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.grid li{display:flex;flex-direction:column;background:var(--bg-soft);border-radius:20px;padding:28px 28px 24px}
+h3{font-size:22px;line-height:1.15;letter-spacing:-.03em}
+.grid p{margin-top:10px;color:var(--fg-soft);font-size:15px;line-height:1.6;flex:1}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:9999px;font-size:13.5px;font-weight:500;text-decoration:none;background:var(--bg)}
+.pill:hover{border-color:var(--fg)}
+.pill svg,.btn svg{flex:none}
+footer{background:var(--bg-soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:36px;padding-bottom:40px;font-size:13px;color:var(--fg-soft)}
+footer nav{display:flex;gap:20px;font-weight:500;color:var(--fg)}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){.wrap{padding:0 20px}.top .wrap{height:64px}.nav{gap:18px}.nav .gh{display:none}.hero{padding:64px 0 64px}.facts{gap:28px}section{padding:44px 0 64px}.head{flex-direction:column;gap:6px}.grid{grid-template-columns:1fr;margin-top:28px}.grid li{padding:24px 22px 20px}}
 </style>
 </head>
 <body>
-<div class="band" aria-hidden="true"></div>
-<main>
-<header>
-<h1>Jakub<br>Kašpárek</h1>
-<p class="intro">Dělám weby a&nbsp;drobné nástroje, které si nejdřív napíšu pro sebe. Tady jsou ty, které jsou zdarma a&nbsp;s&nbsp;otevřeným kódem. Víc o&nbsp;mně na <a href="https://kasparek.net/">kasparek.net</a>.</p>
-</header>
-<section aria-labelledby="doplnky-do-prohlizece"><div class="head"><h2 id="doplnky-do-prohlizece">Doplňky do prohlížeče</h2><p>Userscripty pro Safari, Chrome a Firefox. Stačí k nim aplikace Userscripts nebo rozšíření Tampermonkey.</p></div><ul class="list">
-<li><h3><a href="https://github.com/kasparek-net/babis-v-rohliku">Babiš v Rohlíku</a></h3><p>Označí na Rohlíku výrobky firem z holdingu Agrofert a umí je skrýt.</p><p class="more"><a class="web" href="https://kasparek-net.github.io/babis-v-rohliku/">Web</a></p></li>
-<li><h3><a href="https://github.com/kasparek-net/hlidac-cen">Hlídač cen</a></h3><p>Historie cen na českých a slovenských e‑shopech (Alza, Datart, Mall, Notino…) z dat Hlídače shopů.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/alza-dark-mode">Alza v tmavém režimu</a></h3><p>Tmavý režim pro Alza.cz.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/lidl-dark-mode">Lidl v tmavém režimu</a></h3><p>Tmavý režim pro e‑shop Lidlu, řídí se vzhledem systému.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/vinted-dark-mode">Vinted v tmavém režimu</a></h3><p>Tmavý režim pro Vinted.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/olx-translate">OLX v angličtině</a></h3><p>Překládá OLX.pl do angličtiny, skrývá reklamy a přidává tmavý režim.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/kleinanzeigen-translate">Kleinanzeigen v angličtině</a></h3><p>Automaticky překládá Kleinanzeigen.de do angličtiny.</p></li>
+<header class="top"><div class="wrap">
+<a class="logo" href="https://kasparek.net/" aria-label="Jakub Kašpárek, kasparek.net"></a>
+<nav class="nav" aria-label="Main"><a class="gh" href="https://github.com/kasparek-net">GitHub</a><a class="btn" href="https://kasparek.net/">kasparek.net <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<p class="status">Open source</p>
+<h1>Small tools I built for myself <span>and shared for free.</span></h1>
+<p class="sub">I’m Jakub Kašpárek, a designer and developer. These are the browser add&#8209;ons, WooCommerce plugins and smart home bits I made along the way. All of them are free to use.</p>
+<div class="facts"><div><b>23</b><span>Projects</span></div><div><b>2001</b><span>First website</span></div></div>
+</div>
+<section aria-labelledby="browser-add-ons"><div class="head"><h2 id="browser-add-ons">Browser add-ons</h2><span class="count">7 projects</span></div><p class="lead">Userscripts for Safari, Chrome and Firefox. Install them with the Userscripts app or the Tampermonkey extension.</p><ul class="grid">
+<li><h3>Babiš v Rohlíku</h3><p>Labels groceries made by Agrofert companies on Rohlik.cz and can hide them.</p><div class="links"><a class="pill" href="https://kasparek-net.github.io/babis-v-rohliku/">Website <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill" href="https://github.com/kasparek-net/babis-v-rohliku">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Hlídač cen</h3><p>Price history on Czech and Slovak online shops (Alza, Datart, Mall, Notino…), powered by Hlídač Shopů.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/hlidac-cen">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Alza Dark Mode</h3><p>A dark mode for Alza.cz.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/alza-dark-mode">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Lidl Dark Mode</h3><p>A dark mode for the Lidl online shop that follows your system appearance.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/lidl-dark-mode">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Vinted Dark Mode</h3><p>A dark mode for Vinted.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/vinted-dark-mode">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>OLX Translate</h3><p>Translates OLX.pl into English, hides ads and adds a dark mode.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/olx-translate">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Kleinanzeigen Translate</h3><p>Translates Kleinanzeigen.de into English automatically.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/kleinanzeigen-translate">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
 </ul></section>
-<section aria-labelledby="pluginy-pro-woocommerce-a-wordpress"><div class="head"><h2 id="pluginy-pro-woocommerce-a-wordpress">Pluginy pro WooCommerce a WordPress</h2><p>Pro české e‑shopy: platby, doprava, zákonné povinnosti.</p></div><ul class="list">
-<li><h3><a href="https://github.com/kasparek-net/payment-matcher-for-fio-bank">Párování plateb z Fio banky</a></h3><p>Podle API Fio banky sám označí objednávky placené převodem jako zaplacené. Umí QR platbu, vratky i upomínky.</p><p class="more"><a class="web" href="https://kasparek-net.github.io/payment-matcher-for-fio-bank/">Web</a></p></li>
-<li><h3><a href="https://github.com/kasparek-net/pickup-reminder-for-packeta">Připomínka vyzvednutí Zásilkovny</a></h3><p>Pošle zákazníkovi e‑mail před posledním dnem, kdy si může zásilku vyzvednout.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/purchase-contract-withdrawal-button-for-woocommerce">Tlačítko pro odstoupení od smlouvy</a></h3><p>Tlačítko v Mém účtu podle směrnice EU 2023/2673 a § 1830a občanského zákoníku.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/alenka-eet">EET 2.0 pro WooCommerce</a></h3><p>Eviduje u Finanční správy tržby placené na místě.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/nibbly-cookie-consent">Nibbly Cookie Consent</a></h3><p>Lehká cookie lišta s Google Consent Mode v2, souhlasem pro Meta Pixel a WP Consent API.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/WooCommerce-Tooltip-for-Shipping-Methods">Bublinky u dopravy</a></h3><p>Informační bublinky u způsobů dopravy v pokladně.</p></li>
+<section aria-labelledby="woocommerce-wordpress"><div class="head"><h2 id="woocommerce-wordpress">WooCommerce &amp; WordPress</h2><span class="count">6 projects</span></div><p class="lead">Plugins for Czech online shops: payments, shipping and legal requirements.</p><ul class="grid">
+<li><h3>Payment Matcher for Fio Bank</h3><p>Marks bank-transfer orders as paid using the Fio Bank API. QR payments, refunds and reminders included.</p><div class="links"><a class="pill" href="https://kasparek-net.github.io/payment-matcher-for-fio-bank/">Website <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill" href="https://github.com/kasparek-net/payment-matcher-for-fio-bank">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Pickup Reminder for Packeta</h3><p>Emails customers before the last day they can pick up their Packeta parcel.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/pickup-reminder-for-packeta">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Withdrawal Button</h3><p>A “Withdraw from purchase contract” button in My Account, per EU Directive 2023/2673.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/purchase-contract-withdrawal-button-for-woocommerce">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>EET 2.0 for WooCommerce</h3><p>Reports in-person sales to the Czech tax authority.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/alenka-eet">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Nibbly Cookie Consent</h3><p>A lightweight cookie bar with Google Consent Mode v2, Meta Pixel consent and the WP Consent API.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/nibbly-cookie-consent">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Shipping Method Tooltips</h3><p>Info tooltips next to shipping options at checkout.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/WooCommerce-Tooltip-for-Shipping-Methods">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
 </ul></section>
-<section aria-labelledby="chytra-domacnost"><div class="head"><h2 id="chytra-domacnost">Chytrá domácnost</h2><p>Zvonky, klimatizace a tlačítka v HomeKitu přes Homebridge a Node-RED.</p></div><ul class="list">
-<li><h3><a href="https://github.com/kasparek-net/homebridge-doorbell-detector">Detektor zvonku</a></h3><p>Pozná zvonek podle zvuku (otisk FFT a model YAMNet) a pošle ho do HomeKitu. Běží na Raspberry Pi 4.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/homebridge-laskomex-doorbell">Zvonek Laskomex v HomeKitu</a></h3><p>Notifikace zvonku, otevírání dveří a režim nerušit pro domácí telefon Laskomex s modulem ESPHome.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/homebridge-salente-ac">Klimatizace Salente v HomeKitu</a></h3><p>Lokální ovládání mobilní klimatizace SummerICE9 přes Tuya 3.5, bez cloudu.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/node-red-hue-homekit-doorbell">Tlačítko Hue jako zvonek</a></h3><p>Z tlačítka Philips Hue udělá nativní zvonek v HomeKitu.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/zigbee-switch-deconz-to-homekit-doorbell-with-gate">Tlačítko Zigbee jako zvonek</a></h3><p>Zvonek s otevíráním branky přes Node-RED a deCONZ.</p></li>
+<section aria-labelledby="smart-home"><div class="head"><h2 id="smart-home">Smart home</h2><span class="count">5 projects</span></div><p class="lead">Doorbells, air conditioning and buttons in Apple Home via Homebridge and Node‑RED.</p><ul class="grid">
+<li><h3>Doorbell Detector</h3><p>Recognises your doorbell by its sound (FFT fingerprint and YAMNet) on a Raspberry Pi 4 and rings it in HomeKit.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/homebridge-doorbell-detector">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Laskomex Doorbell</h3><p>Doorbell notifications, door release and do-not-disturb for a Laskomex intercom with an ESPHome module.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/homebridge-laskomex-doorbell">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Salente Air Conditioner</h3><p>Local control of the SummerICE9 portable air conditioner over Tuya 3.5, no cloud.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/homebridge-salente-ac">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Hue Button Doorbell</h3><p>Turns a Philips Hue button into a native HomeKit doorbell.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/node-red-hue-homekit-doorbell">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Zigbee Button Doorbell</h3><p>A doorbell with a gate opener via Node‑RED and deCONZ.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/zigbee-switch-deconz-to-homekit-doorbell-with-gate">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
 </ul></section>
-<section aria-labelledby="dalsi-projekty"><div class="head"><h2 id="dalsi-projekty">Další projekty</h2></div><ul class="list">
-<li><h3><a href="https://github.com/kasparek-net/pagedog">PageDog</a></h3><p>Hlídá změny na webových stránkách a pošle e‑mail. Zdarma, dá se provozovat i na vlastním serveru.</p><p class="more"><a class="web" href="https://www.pagedog.xyz">Web</a></p></li>
-<li><h3><a href="https://github.com/kasparek-net/kasparek-apps">Aplikace pro iPhone</a></h3><p>Přehled mých aplikací pro iOS.</p><p class="more"><a class="web" href="https://apps.kasparek.app/">Web</a></p></li>
-<li><h3><a href="https://github.com/kasparek-net/ChiCZago">ChiCZago</a></h3><p>Klasický Apple font Chicago s českou a slovenskou diakritikou.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/pozpatku">Pozpátku</a></h3><p>Převrací český text pozpátku, pro táborové hry a šifrovačky.</p></li>
-<li><h3><a href="https://github.com/kasparek-net/magic-keyboard-windows">Magic Keyboard na Windows</a></h3><p>Prohodí Cmd a Ctrl a přidá zkratky z Macu přes AutoHotkey v2.</p></li>
+<section aria-labelledby="other-projects"><div class="head"><h2 id="other-projects">Other projects</h2><span class="count">5 projects</span></div><ul class="grid">
+<li><h3>PageDog</h3><p>Watches websites for changes and emails you. Free, and you can host it yourself.</p><div class="links"><a class="pill" href="https://www.pagedog.xyz">Website <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill" href="https://github.com/kasparek-net/pagedog">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>iOS apps</h3><p>A directory of my iPhone apps.</p><div class="links"><a class="pill" href="https://apps.kasparek.app/">Website <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill" href="https://github.com/kasparek-net/kasparek-apps">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>ChiCZago</h3><p>The classic Apple Chicago font, extended with Czech and Slovak diacritics.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/ChiCZago">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Pozpátku</h3><p>Flips Czech text backwards, for summer camp games and puzzles.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/pozpatku">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
+<li><h3>Magic Keyboard on Windows</h3><p>Swaps Cmd and Ctrl and adds Mac shortcuts with AutoHotkey v2.</p><div class="links"><a class="pill" href="https://github.com/kasparek-net/magic-keyboard-windows">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
 </ul></section>
 </main>
-<footer><p>Kód všech projektů je na <a href="https://github.com/kasparek-net">GitHubu</a>. Písmo Jost je pod licencí <a href="jost-OFL.txt">SIL Open Font License</a>.</p></footer>
+<footer><div class="wrap"><p>© 2026 Jakub Kašpárek · designer &amp; developer</p><nav aria-label="Footer"><a href="https://kasparek.net/">kasparek.net</a><a href="https://github.com/kasparek-net">GitHub</a></nav></div></footer>
 </body>
 </html>
