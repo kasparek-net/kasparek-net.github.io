@@ -33,11 +33,13 @@ h1,h2,h3{font-family:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;font-wei
 .nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--on-accent);padding:11px 22px;border-radius:9999px;font-size:14.4px;font-weight:500;text-decoration:none}
 .nav .btn:hover{text-decoration:none;opacity:.88}
-.hero{padding:104px 0 96px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:48px 64px;align-items:center;padding:104px 0 96px}
+.photo{width:288px;height:auto;filter:drop-shadow(0 0 48px color-mix(in srgb,var(--green) 16%,transparent))}
 .status{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-soft)}
 .status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--status);box-shadow:0 0 0 4px color-mix(in srgb,var(--status) 22%,transparent)}
 h1{margin-top:20px;font-size:clamp(2.5rem,6vw,3.75rem);line-height:1.08;letter-spacing:-.03em;max-width:13em}
 h1 span{color:var(--fg-soft)}
+@media (min-width:641px){h1 span{display:block}}
 .hero p.sub{margin-top:24px;max-width:34em;font-size:18px;line-height:1.625;color:var(--fg-soft)}
 .facts{display:flex;align-items:center;gap:40px;margin-top:36px}
 .facts div{display:grid;gap:2px}
@@ -61,7 +63,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 footer nav{display:flex;gap:20px;font-weight:500;color:var(--fg)}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:640px){.wrap{padding:0 20px}.top .wrap{height:64px}.nav{gap:18px}.nav .gh{display:none}.hero{padding:64px 0 64px}.facts{gap:28px}section{padding:44px 0 64px}.head{flex-direction:column;gap:6px}.grid{grid-template-columns:1fr;margin-top:28px}.grid li{padding:24px 22px 20px}}
+@media (max-width:640px){.wrap{padding:0 20px}.top .wrap{height:64px}.nav{gap:18px}.nav .gh{display:none}.hero{grid-template-columns:1fr;padding:48px 0 64px;gap:32px}.photo{width:160px;order:-1}.facts{gap:28px}section{padding:44px 0 64px}.head{flex-direction:column;gap:6px}.grid{grid-template-columns:1fr;margin-top:28px}.grid li{padding:24px 22px 20px}}
 </style>
 </head>
 <body>
@@ -71,10 +73,13 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 </div></header>
 <main class="wrap">
 <div class="hero">
+<div>
 <p class="status">Open source</p>
-<h1>Small tools I built for myself <span>and shared for free.</span></h1>
+<h1>Tools I made for myself <span>and shared for free.</span></h1>
 <p class="sub">I’m Jakub Kašpárek, a designer and developer. These are the browser add&#8209;ons, WooCommerce plugins and smart home bits I made along the way. All of them are free to use.</p>
 <div class="facts"><div><b>23</b><span>Projects</span></div><div><b>2001</b><span>First website</span></div></div>
+</div>
+<img class="photo" src="jakub.webp" width="770" height="762" alt="Jakub Kašpárek">
 </div>
 <section aria-labelledby="browser-add-ons"><div class="head"><h2 id="browser-add-ons">Browser add-ons</h2><span class="count">7 projects</span></div><p class="lead">Userscripts for Safari, Chrome and Firefox. Install them with the Userscripts app or the Tampermonkey extension.</p><ul class="grid">
 <li><h3>Babiš v Rohlíku</h3><p>Labels groceries made by Agrofert companies on Rohlik.cz and can hide them.</p><div class="links"><a class="pill" href="https://kasparek-net.github.io/babis-v-rohliku/">Website <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="pill" href="https://github.com/kasparek-net/babis-v-rohliku">GitHub <svg aria-hidden="true" viewBox="0 0 16 16" width="12" height="12"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></div></li>
